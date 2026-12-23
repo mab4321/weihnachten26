@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dein Grouse Mountain Ski-Gutschein 🇨🇦</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+      color: #fff;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.8);
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      z-index: 2;
+    }
+
+    .header h1 {
+      font-size: 1.7rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      height: 510px;
+      border-radius: 22px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      z-index: 2;
+      background: #ffffff;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .prize-content {
+      width: 100%;
+      height: 100%;
+      background-color: #f8fafc;
+      background-image: 
+        linear-gradient(180deg, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0.88) 100%),
+        url("https://grousemountain.com/media/W1siZiIsIjIwMjYvMTEvMDUvMTUvNTYvNTAvY2MwYzU5MjQtMzAwMi00MzdiLTk1NTUtNjI4NDM2NDlmNTZjL1BPQzI2LVdlYnNpdGUtMTkyMHg0NTBweC5qcGciXSxbInAiLCJ0aHVtYiIsIjE5MjB4MTkyMFx1MDAzZSJdXQ?sha=a314052203cf9ef0");
+      background-size: cover;
+      background-position: 65% center;
+      background-repeat: no-repeat;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 24px;
+      text-align: center;
+    }
+
+    .badge {
+      background: #8a0022;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .logo-container {
+      width: 100%;
+      max-width: 240px;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .recipient {
+      font-size: 1.2rem;
+      color: #1e293b;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .recipient strong {
+      color: #0f172a;
+      font-size: 1.55rem;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .main-gift {
+      background: rgba(255, 241, 242, 0.88);
+      backdrop-filter: blur(3px);
+      border: 2px dashed #8a0022;
+      border-radius: 16px;
+      padding: 15px 14px;
+      width: 100%;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .main-gift .days {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #8a0022;
+      line-height: 1.1;
+    }
+
+    .main-gift .location {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .subtext {
+      font-size: 0.9rem;
+      color: #1e293b;
+      font-weight: 500;
+      line-height: 1.45;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.95);
+    }
+
+    .footer-note {
+      font-size: 0.75rem;
+      color: #475569;
+      font-weight: 600;
+      border-top: 1px solid rgba(148, 163, 184, 0.5);
+      padding-top: 10px;
+      width: 100%;
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.7s ease;
+    }
+
+    #scratchCanvas:active {
+      cursor: grabbing;
+    }
+
+    .hint {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      z-index: 2;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>❄️ Frohe Weihnachten! 🇨🇦</h1>
+    <p>Rubbel die Eisschicht frei!</p>
+  </div>
+
+  <div class="card-wrapper" id="card">
+    <div class="prize-content" id="prizeContent">
+      <div class="badge">🇨🇦 Ski Pass 🇨🇦</div>
+
+      <div class="logo-container">
+        <img 
+          id="grouseLogo"
+          src="https://grousemountain.com/assets/grouse-logo-5c126db2d5e04c7c7ffccfede2e6dbb5cf30c3b478561a7afb3657c21b76e532.svg"
+          alt="Grouse Mountain – The Peak of Vancouver"
+          onerror="this.outerHTML='<div style=\'font-size:3rem;\'>🏔️🎿🌲</div>'"
+        />
+      </div>
+
+      <div class="recipient">
+        Gutschein für
+        <strong>Amelie</strong>
+      </div>
+
+      <div class="main-gift">
+        <div class="days">4 TAGE</div>
+        <div class="location">Grouse Mountain Skierlebnis</div>
+      </div>
+
+      <p class="subtext">
+        Ab auf den „Peak of Vancouver“! Gültig für 4 unvergessliche Skitage auf dem Grouse Mountain.
+      </p>
+
+      <div class="footer-note">
+        VIP Boarding Pass • Einlösbar bei Mom &amp; Dad
+      </div>
+    </div>
+
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <div class="hint" id="hintText">Mit dem Finger oder der Maus über die Karte wischen</div>
+
+  <script>
+    
+    // Schneeflocken erzeugen
+    function createSnowflakes(count, speedMultiplier = 1) {
+      const symbols = ['❄', '❅', '❆', '•'];
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake';
+        flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.fontSize = (Math.random() * 14 + 10) + 'px';
+        flake.style.opacity = Math.random() * 0.7 + 0.3;
+        const duration = (Math.random() * 5 + 5) / speedMultiplier;
+        flake.style.animationDuration = duration + 's';
+        flake.style.animationDelay = (Math.random() * 5) + 's';
+        document.body.appendChild(flake);
+      }
+    }
+    createSnowflakes(28);
+
+    // Scratch-Off Canvas einrichten
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+    const card = document.getElementById('card');
+    const hintText = document.getElementById('hintText');
+
+    let isDrawing = false;
+    let isRevealed = false;
+
+    function initCanvas() {
+      const rect = card.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#94a3b8');
+      grad.addColorStop(0.5, '#cbd5e1');
+      grad.addColorStop(1, '#64748b');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+      for (let y = 30; y < canvas.height; y += 55) {
+        for (let x = 25; x < canvas.width; x += 65) {
+          ctx.font = '20px sans-serif';
+          ctx.fillText('❄️', x, y);
+        }
+      }
+
+      ctx.fillStyle = '#0f172a';
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('🇨🇦 HIER FREIRUBBELN', canvas.width / 2, canvas.height / 2 - 10);
+
+      ctx.font = '16px sans-serif';
+      ctx.fillStyle = '#1e293b';
+      ctx.fillText('Dein Ticket wartet darunter...', canvas.width / 2, canvas.height / 2 + 24);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function scratch(e) {
+      if (!isDrawing || isRevealed) return;
+      e.preventDefault();
+      const pos = getPos(e);
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 19, 0, Math.PI * 2);
+      ctx.fill();
+
+      checkRevealPercentage();
+    }
+
+    function checkRevealPercentage() {
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const pixels = imageData.data;
+      let transparentPixels = 0;
+
+      for (let i = 3; i < pixels.length; i += 64) {
+        if (pixels[i] === 0) transparentPixels++;
+      }
+
+      const totalSampled = pixels.length / 64;
+      if (transparentPixels / totalSampled > 0.75) {
+        isRevealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => canvas.remove(), 700);
+        hintText.textContent = '🎉 Viel Spaß am Grouse Mountain, Amelie! 🎉';
+        createSnowflakes(35, 2.2);
+      }
+    }
+
+    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+    canvas.addEventListener('mousemove', scratch);
+    window.addEventListener('mouseup', () => { isDrawing = false; });
+
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); }, { passive: false });
+    canvas.addEventListener('touchmove', scratch, { passive: false });
+    window.addEventListener('touchend', () => { isDrawing = false; });
+
+    initCanvas();
+  </script>
+</body>
+</html>
